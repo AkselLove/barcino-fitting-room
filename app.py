@@ -100,7 +100,7 @@ with col_in:
     photo = st.file_uploader("Front-facing, upper body visible, plain background works best",
                              type=["jpg", "jpeg", "png"])
     if photo:
-        st.image(photo, use_container_width=True)
+        st.image(photo, width="stretch")
 
 with col_garment:
     st.markdown("### 2 · Choose a garment")
@@ -117,7 +117,7 @@ with col_garment:
         garment_img = Image.open(names[choice])
         garment_name = names[choice].stem
     if garment_img:
-        st.image(garment_img, use_container_width=True)
+        st.image(garment_img, width="stretch")
     description = st.text_input("Short garment description", value=choice if choice in names else "top")
 
 with col_out:
@@ -131,7 +131,7 @@ with col_out:
         "BARCINO does not store it."
     )
     go = st.button("Try it on", type="primary", disabled=not (photo and garment_img and consent),
-                   use_container_width=True)
+                   width="stretch")
 
     if go:
         with tempfile.TemporaryDirectory() as tmp:
@@ -154,7 +154,7 @@ with col_out:
                 secs = time.time() - start
                 out = tmp / "result.png"
                 shutil.copy(result[0], out)
-                st.image(Image.open(out).copy(), use_container_width=True)
+                st.image(Image.open(out).copy(), width="stretch")
                 st.success(f"Generated in {secs:.0f} s")
                 st.caption("⚠️ AI-generated image. It shows how the garment may look, "
                            "not whether the size will fit.")
