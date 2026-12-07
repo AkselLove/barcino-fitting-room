@@ -37,7 +37,9 @@ st.markdown(
 st.title("B A R C I N O")
 st.subheader("AI Virtual Fitting Room")
 st.markdown(
-    '<p class="small">MVP for a university project. BARCINO is a fictional company.</p>',
+    '<p class="small"><em>Driven by creativity. Powered by intelligence.</em><br>'
+    'MVP for a university project. BARCINO is a fictional company. '
+    '<a href="https://barcino-ai.netlify.app" target="_blank">Back to the BARCINO website ↗</a></p>',
     unsafe_allow_html=True,
 )
 
