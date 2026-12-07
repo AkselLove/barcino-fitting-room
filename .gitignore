@@ -1,0 +1,8 @@
+# Personal and test photos stay on this laptop only
+people/
+samples/
+generation_log.csv
+catalog_new/
+# Secrets
+.streamlit/secrets.toml
+__pycache__/
